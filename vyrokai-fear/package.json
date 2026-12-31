@@ -1,0 +1,12 @@
+{
+  "name": "vyrokai-fear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nobody Could Stop FEAR: a stickman Short drawn in code",
+  "scripts": {
+    "build": "python3 audio.py && node render.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

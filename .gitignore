@@ -1,0 +1,11 @@
+# installed packages
+node_modules/
+
+# build output (made again by the commands in vyrokai-fear/README.md)
+tmp/
+*.mp4
+*.wav
+
+# secrets
+.env
+.env.*
