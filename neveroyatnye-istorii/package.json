@@ -1,0 +1,12 @@
+{
+  "name": "neveroyatnye-istorii",
+  "version": "1.0.0",
+  "private": true,
+  "description": "НЕ НАЖИМАТЬ!: a 3D cartoon Short made in code",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}
