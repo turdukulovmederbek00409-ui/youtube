@@ -196,4 +196,4 @@ function draw(c, t) {
   head(c, t, 37.95, 39.55, [[['SHE HUGGED', y]], [['THE THIEF', w]]], 118, 270); head(c, t, 40.5, 45.2, [[['SO WHO HAS', w]], [['THE MONEY?', '#ff5a4a']]], 116, 190);
   if (t > 41.9) { const k = pop(t, 41.9, .25) * (1 + .03 * Math.sin(t * 9)); c.save(); c.translate(W / 2, 1610); c.scale(k, k); c.fillStyle = '#ff2338'; c.shadowColor = '#ff2338'; c.shadowBlur = 40; c.beginPath(); c.roundRect(-350, -60, 700, 120, 60); c.fill(); c.shadowBlur = 0; c.font = '900 56px "Inter Display"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('SUBSCRIBE FOR EP. 3', 0, 2); c.restore(); }
 }
-module.exports = { draw, DUR, HITS };
+module.exports = { draw, DUR, HITS, kit: { Q, ps, run, stop, stars, aura, trail, blow, held, bigBoss: boss } };

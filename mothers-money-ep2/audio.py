@@ -1,32 +1,7 @@
 # Score and sound effects of "They Stole His Mother's Last Money", Episode 2.
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vyrokai-fear'))
 import synth; from synth import *
-init(45.0, 11); A = np.arange
-
-def pluck(m, d=.35, g=1.0): t = tt(d); f = nt(m); return fade(sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * (9 + 5 * k)) / k for k in range(1, 7)) * g, .002, .05)
-def brass(ms, d): y = sum(saw(nt(m), d, 12, q) for m in ms for q in (-.003, .003)) / len(ms); n = len(y); return filt(y * np.minimum(tt(d) / .04, 1) * np.minimum((n - A(n)) / (.18 * SR), 1), 80, 3200)
-def bass(m, d): return fade(filt(saw(nt(m), d, 16), 30, 900) * env(int(SR * d), .004, .2), .003, .02)
-def ding(m=88, d=2.2): t = tt(d); f = nt(m); return fade(sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * q) for k, a, q in ((1, 1, 2), (1.51, .6, 2.6), (2.4, .5, 4), (3.9, .3, 7))), .001, .2)
-def gong():
-    y = np.zeros(int(SR * 2.8))
-    for q in (0, .16, .3): x = ding(83, 2.4); i = int(SR * q); y[i:i + len(x)] += x
-    return y
-def crowd(d, rise=.2):  # many voices as moving bands of noise
-    n = int(SR * d); y = np.zeros(n)
-    for lo, hi in ((300, 700), (700, 1300), (1300, 2600)): m = np.interp(A(n), A(0, n + 2400, 2400), .6 + .4 * rng.random(len(A(0, n + 2400, 2400)))); y += filt(noise(d)[:n], lo, hi) * m
-    return y * np.minimum(tt(d) / rise, 1) * np.minimum((d - tt(d)) / .4, 1)
-def laugh(n=5, f=150): return np.concatenate([np.concatenate([(lambda t: filt(np.tanh(3 * np.sin(ph(f * (1.25 - .05 * i) * np.exp(-t * 2.4)))) + .3 * noise(.11), 250, 1900) * np.sin(np.pi * t / .11))(tt(.11)), np.zeros(int(SR * .055))]) for i in range(n)])
-def slide(a, b, d): t = tt(d); return np.sin(ph(a * (b / a) ** (t / d) * (1 + .012 * np.sin(2 * np.pi * 9 * t)))) * np.sin(np.pi * t / d) ** .5
-def step(): return filt(noise(.09), 120, 900) * np.exp(-tt(.09) * 45)
-def chain(d=.5): return filt(crackle(d, 26), 2600, 12000)
-def kit(t0, t1, bpm, pat_k, pat_s, g=1.0, hats=True):
-    b = 60 / bpm / 4; i = 0
-    while t0 + i * b < t1 - .01:
-        q = t0 + i * b; s = i % 16
-        if s in pat_k: put('music', kick(), q, .95 * g)
-        if s in pat_s: put('music', snare(), q, .6 * g, .05, .14)
-        if hats and i % 2 == 0: put('music', hat(.03 if i % 4 else .06), q, .17 * g, .3 if i % 4 else -.3)
-        i += 1
+init(45.0, 11)
 hit = lambda q, g=1.0, w=.12, pan=0: (put('sfx', smackx(1.0 + .5 * g), q, .75 * min(g, 1.25), pan, w), put('sfx', whoosh(.12, 500, 5000), q - .1, .4 * g, pan), g > .95 and put('sfx', boom(.9, 56), q, .6 * g, pan, w))
 THEME = [0, 3, 5, 8, 7, 3, 5, 0]  # mother's tune, in steps above A
 

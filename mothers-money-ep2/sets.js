@@ -138,4 +138,4 @@ const girl = (c, o) => man(c, C.girl, { ...o, eyes: girly(o.eyes || F.calm), s: 
 const coach = (c, o) => man(c, C.coach, { eyes: F.calm, s: 1.05, ...o });
 
 const crowdDark = (c, t) => { c.fillStyle = '#05030c'; for (let r = 0; r < 2; r++) for (let i = -9; i < 20; i++) { const x = i * 112 + r * 56, y = HZ - 190 + r * 90 - Math.abs(Math.sin(t * 2 + i * 7 + r)) * 8; c.beginPath(); c.arc(x, y, 46, 0, 7); c.fill(); c.beginPath(); c.roundRect(x - 52, y + 44, 104, 170, 40); c.fill(); } };
-module.exports = { RINGL: RING, crowdDark, K, L, fx, C, HZ, F, S, light, put, HOME, VIG, cone, hang, gym, poster, ring, crowd, ropes, post, night, street, rain, splash, jar, glove, bag, umbrella, dayCard, man, hero, purple, mom, girl, coach, pack, drop, girly };
+module.exports = { bricks, win, grad, layer, base, slant, teeth, RINGL: RING, crowdDark, K, L, fx, C, HZ, F, S, light, put, HOME, VIG, cone, hang, gym, poster, ring, crowd, ropes, post, night, street, rain, splash, jar, glove, bag, umbrella, dayCard, man, hero, purple, mom, girl, coach, pack, drop, girly };
