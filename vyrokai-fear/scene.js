@@ -261,4 +261,4 @@ function draw(c, t) {
   head(c, t, 35.35, 38.1, [[['WHO SCARED', w], ['HIM?', '#ff5a4a']]], 100);
   if (t > 36.1) { const k = pop(t, 36.1, .25) * (1 + .03 * Math.sin(t * 9)); c.save(); c.translate(W / 2, 455); c.scale(k, k); c.fillStyle = '#ff2338'; c.shadowColor = '#ff2338'; c.shadowBlur = 40; c.beginPath(); c.roundRect(-330, -52, 660, 104, 52); c.fill(); c.shadowBlur = 0; c.font = '900 50px "Inter Display"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('SUBSCRIBE FOR PART 2', 0, 2); c.restore(); }
 }
-module.exports = { draw, DUR, CUTS, HITS };
+module.exports = { draw, DUR, CUTS, HITS, fx: { burst, ring, star, dust, smoke, speedlines, ghost, head, mk, S } };

@@ -7,6 +7,7 @@ A 38-second vertical Short (1080×1920, 60 fps) for the VYROKAI channel. The pic
 | `scene.js` | The story: shots, camera, on-screen text, effects |
 | `engine.js` | Stickman poses, faces, hair, capes and scarves |
 | `audio.py` | Music and sound effects, written to `audio.wav` |
+| `synth.py` | Instruments, effects and mixing, shared with later episodes |
 | `render.js` | Draws every frame and joins it with the sound |
 | `sheet.js` | Draws chosen moments on one image, for checking |
 

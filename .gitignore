@@ -9,3 +9,4 @@ tmp/
 # secrets
 .env
 .env.*
+__pycache__/

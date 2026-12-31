@@ -125,7 +125,7 @@ function fighter(c, o) {
   const ba = ik(sh[0], sh[1], sh[0] + blx * arm / 60, sh[1] + bly * arm / 60, arm, arm, -1), fa = ik(sh[0], sh[1], sh[0] + frx * arm / 60, sh[1] + fry * arm / 60, arm, arm, -1);
   c.lineCap = c.lineJoin = 'round';
   const stroke = (fn) => {
-    c.shadowColor = col; c.shadowBlur = blur * Math.min(1.6, s); c.strokeStyle = col; c.lineWidth = w + 9; c.beginPath(); fn(); c.stroke();
+    c.shadowColor = col; c.shadowBlur = blur * Math.min(1.6, s); c.strokeStyle = o.line || col; c.lineWidth = w + 9; c.beginPath(); fn(); c.stroke();
     c.shadowBlur = 0; c.strokeStyle = fill; c.lineWidth = w - 1; c.beginPath(); fn(); c.stroke();
   };
   const claws = (h, el) => {
@@ -138,9 +138,9 @@ function fighter(c, o) {
   stroke(() => { c.moveTo(0, 0); c.lineTo(bl[0], bl[1]); c.lineTo(bl[2], bl[3]); });
   if (o.hair) o.hair(c, hd, r);
   stroke(() => { c.moveTo(fl[2], fl[3]); c.lineTo(fl[0], fl[1]); c.lineTo(0, 0); c.lineTo(ch[0], ch[1]); });
-  c.shadowColor = col; c.shadowBlur = blur; c.fillStyle = fill; c.strokeStyle = col; c.lineWidth = 6;
+  c.shadowColor = col; c.shadowBlur = blur; c.fillStyle = fill; c.strokeStyle = o.line || col; c.lineWidth = 6;
   c.beginPath(); c.arc(hd[0], hd[1], r, 0, 7); c.fill(); c.stroke(); c.shadowBlur = 0;
-  c.save(); c.translate(hd[0], hd[1]); c.rotate((lean + head) * .6); face(c, eyes, r, t, col);
+  c.save(); c.translate(hd[0], hd[1]); c.rotate((lean + head) * .6); typeof eyes === 'function' ? eyes(c, r, t, col) : face(c, eyes, r, t, col);
   if (o.mouth > 0) {
     const m = o.mouth; c.fillStyle = '#fff'; c.shadowColor = col; c.shadowBlur = 20; c.beginPath();
     const n = 7, x0 = -22, x1 = 38; c.moveTo(x0, 14);

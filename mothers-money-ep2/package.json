@@ -1,0 +1,9 @@
+{
+  "name": "mothers-money-ep2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "They Stole His Mother's Last Money, Episode 2: a stickman Short drawn in code",
+  "scripts": {
+    "build": "python3 audio.py && node render.js"
+  }
+}
